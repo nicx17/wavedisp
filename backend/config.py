@@ -38,10 +38,48 @@ MODES = (
     "qrcode",
     "draw",
     "spotify",
+    "christmas",
+    "orbs",
+)
+ORBS_EFFECTS = (
+    "cycle",
+    "drift",
+    "orbit",
+    "lava",
+    "pulse",
+    "bounce",
+    "spiral",
+    "aurora",
+    "fireflies",
+)
+ORBS_PALETTES = (
+    "aurora",
+    "sunset",
+    "ocean",
+    "pastel",
+    "neon",
+    "ember",
+    "rainbow",
+    "custom",
+)
+CHRISTMAS_SCENES = (
+    "cycle",
+    "tree",
+    "snowflakes",
+    "snowman",
+    "sleigh",
+    "fireplace",
+    "wreath",
+    "gift",
+    "gingerbread",
+    "snowglobe",
 )
 PRESET_SLOTS = tuple(f"slot_{i}" for i in range(1, 11))
 
 Mode = Literal[MODES]
+ChristmasScene = Literal[CHRISTMAS_SCENES]
+OrbsEffect = Literal[ORBS_EFFECTS]
+OrbsPalette = Literal[ORBS_PALETTES]
 Slot = Literal[PRESET_SLOTS]
 Position = Annotated[int, Field(ge=-64, le=128)]
 Gap = Annotated[int, Field(ge=-16, le=32)]
@@ -147,6 +185,21 @@ class PublicConfig(BaseModel):
 
     # Bad Apple
     badapple_invert: bool
+
+    # Christmas
+    christmas_scene: ChristmasScene
+    christmas_speed: Annotated[int, Field(ge=1, le=20)]
+    christmas_snow: bool
+    christmas_cycle_seconds: Annotated[int, Field(ge=3, le=60)]
+
+    # Light Orbs
+    orbs_effect: OrbsEffect
+    orbs_palette: OrbsPalette
+    orbs_color: ColorModel
+    orbs_speed: Annotated[int, Field(ge=1, le=20)]
+    orbs_blur: Annotated[int, Field(ge=1, le=20)]
+    orbs_count: Annotated[int, Field(ge=2, le=10)]
+    orbs_trails: bool
 
     # QR Code
     qr_data: Annotated[str, Field(max_length=2048)]
@@ -270,6 +323,17 @@ DEFAULT_CONFIG = {
     "life_speed": 10,
     "alarm_speed": 5,
     "badapple_invert": False,
+    "christmas_scene": "cycle",
+    "christmas_speed": 10,
+    "christmas_snow": True,
+    "christmas_cycle_seconds": 12,
+    "orbs_effect": "drift",
+    "orbs_palette": "aurora",
+    "orbs_color": {"r": 0, "g": 200, "b": 255},
+    "orbs_speed": 10,
+    "orbs_blur": 10,
+    "orbs_count": 5,
+    "orbs_trails": True,
     "qr_data": "https://github.com/nicx17",
     "qr_error_correction": "L",
     "qr_color_fg": {"r": 255, "g": 255, "b": 255},

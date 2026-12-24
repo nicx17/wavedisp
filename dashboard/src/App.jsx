@@ -24,6 +24,22 @@ import {
   Edit3,
   Trash2,
   Music,
+  TreePine,
+  Snowflake,
+  Sparkles,
+  Gift,
+  Flame,
+  Cookie,
+  Globe,
+  Ribbon,
+  Star,
+  Orbit,
+  Waves,
+  Droplets,
+  Wind,
+  Disc,
+  Radio,
+  Blend,
 } from "lucide-react";
 
 const hexToRgb = (hex) => {
@@ -395,6 +411,17 @@ function App() {
     life_speed: 10,
     alarm_speed: 5,
     badapple_invert: false,
+    christmas_scene: "cycle",
+    christmas_speed: 10,
+    christmas_snow: true,
+    christmas_cycle_seconds: 12,
+    orbs_effect: "drift",
+    orbs_palette: "aurora",
+    orbs_color: { r: 0, g: 200, b: 255 },
+    orbs_speed: 10,
+    orbs_blur: 10,
+    orbs_count: 5,
+    orbs_trails: true,
     show_stopwatch: false,
     sw_pos_x: 4,
     sw_pos_y: 50,
@@ -789,6 +816,18 @@ function App() {
                   className={`mode-btn ${config.mode === "spotify" ? "active" : ""}`}
                 >
                   <Music size={16} /> Spotify
+                </button>
+                <button
+                  onClick={() => handleMode("christmas")}
+                  className={`mode-btn ${config.mode === "christmas" ? "active" : ""}`}
+                >
+                  <TreePine size={16} /> Christmas
+                </button>
+                <button
+                  onClick={() => handleMode("orbs")}
+                  className={`mode-btn ${config.mode === "orbs" ? "active" : ""}`}
+                >
+                  <Orbit size={16} /> Orbs
                 </button>
               </div>
             </div>
@@ -3175,6 +3214,333 @@ function App() {
                     </p>
                   </div>
                 )}
+              </div>
+            )}
+
+            {config.mode === "christmas" && (
+              <div className="state-panel">
+                <h3
+                  style={{
+                    marginBottom: "1rem",
+                    borderBottom: "2px solid var(--border)",
+                    paddingBottom: "0.5rem",
+                  }}
+                >
+                  Christmas Settings
+                </h3>
+
+                <div className="control-group">
+                  <label>
+                    <Sparkles size={16} /> Animation Scene
+                  </label>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "0.5rem",
+                      flexWrap: "wrap",
+                      marginTop: "8px",
+                    }}
+                  >
+                    {[
+                      { id: "cycle", label: "Cycle All", Icon: Sparkles },
+                      { id: "tree", label: "Tree", Icon: TreePine },
+                      { id: "snowflakes", label: "Snowflakes", Icon: Snowflake },
+                      { id: "snowman", label: "Snowman", Icon: Smile },
+                      { id: "sleigh", label: "Sleigh", Icon: Star },
+                      { id: "fireplace", label: "Fireplace", Icon: Flame },
+                      { id: "wreath", label: "Wreath", Icon: Ribbon },
+                      { id: "gift", label: "Gift Box", Icon: Gift },
+                      { id: "gingerbread", label: "Gingerbread", Icon: Cookie },
+                      { id: "snowglobe", label: "Snow Globe", Icon: Globe },
+                    ].map(({ id, label, Icon }) => (
+                      <button
+                        key={id}
+                        className={`mode-btn ${(config.christmas_scene || "cycle") === id ? "active" : ""}`}
+                        onClick={() =>
+                          updateConfig({ ...config, christmas_scene: id })
+                        }
+                      >
+                        <Icon size={16} /> {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="control-group row">
+                  <div className="col">
+                    <label>
+                      <Activity size={16} /> Animation Speed
+                    </label>
+                    <div className="color-picker-container">
+                      <input
+                        type="range"
+                        min="1"
+                        max="20"
+                        value={config.christmas_speed ?? 10}
+                        onChange={(e) =>
+                          updateConfig({
+                            ...config,
+                            christmas_speed: parseInt(e.target.value),
+                          })
+                        }
+                      />
+                      <span className="slider-val">
+                        {config.christmas_speed ?? 10}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="col">
+                    <label>
+                      <Snowflake size={16} /> Falling Snow
+                    </label>
+                    <div style={{ display: "flex", gap: "8px" }}>
+                      <button
+                        className={`mode-btn ${(config.christmas_snow ?? true) ? "active" : ""}`}
+                        onClick={() =>
+                          updateConfig({ ...config, christmas_snow: true })
+                        }
+                        style={{ flex: 1, justifyContent: "center" }}
+                      >
+                        ON
+                      </button>
+                      <button
+                        className={`mode-btn ${!(config.christmas_snow ?? true) ? "active" : ""}`}
+                        onClick={() =>
+                          updateConfig({ ...config, christmas_snow: false })
+                        }
+                        style={{ flex: 1, justifyContent: "center" }}
+                      >
+                        OFF
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {(config.christmas_scene || "cycle") === "cycle" && (
+                  <div className="control-group">
+                    <label>
+                      <Clock size={16} /> Seconds Per Scene
+                    </label>
+                    <div className="color-picker-container">
+                      <input
+                        type="range"
+                        min="3"
+                        max="60"
+                        value={config.christmas_cycle_seconds ?? 12}
+                        onChange={(e) =>
+                          updateConfig({
+                            ...config,
+                            christmas_cycle_seconds: parseInt(e.target.value),
+                          })
+                        }
+                      />
+                      <span className="slider-val">
+                        {config.christmas_cycle_seconds ?? 12}s
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {config.mode === "orbs" && (
+              <div className="state-panel">
+                <h3
+                  style={{
+                    marginBottom: "1rem",
+                    borderBottom: "2px solid var(--border)",
+                    paddingBottom: "0.5rem",
+                  }}
+                >
+                  Light Orbs Settings
+                </h3>
+
+                <div className="control-group">
+                  <label>
+                    <Blend size={16} /> Effect
+                  </label>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "0.5rem",
+                      flexWrap: "wrap",
+                      marginTop: "8px",
+                    }}
+                  >
+                    {[
+                      { id: "cycle", label: "Cycle All", Icon: Sparkles },
+                      { id: "drift", label: "Drift", Icon: Wind },
+                      { id: "orbit", label: "Orbit", Icon: Orbit },
+                      { id: "lava", label: "Lava Lamp", Icon: Droplets },
+                      { id: "pulse", label: "Pulse", Icon: Radio },
+                      { id: "bounce", label: "Bounce", Icon: Disc },
+                      { id: "spiral", label: "Spiral", Icon: Activity },
+                      { id: "aurora", label: "Aurora", Icon: Waves },
+                      { id: "fireflies", label: "Fireflies", Icon: Star },
+                    ].map(({ id, label, Icon }) => (
+                      <button
+                        key={id}
+                        className={`mode-btn ${(config.orbs_effect || "drift") === id ? "active" : ""}`}
+                        onClick={() =>
+                          updateConfig({ ...config, orbs_effect: id })
+                        }
+                      >
+                        <Icon size={16} /> {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="control-group">
+                  <label>
+                    <Palette size={16} /> Palette
+                  </label>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "0.5rem",
+                      flexWrap: "wrap",
+                      marginTop: "8px",
+                    }}
+                  >
+                    {[
+                      { id: "aurora", label: "Aurora" },
+                      { id: "sunset", label: "Sunset" },
+                      { id: "ocean", label: "Ocean" },
+                      { id: "pastel", label: "Pastel" },
+                      { id: "neon", label: "Neon" },
+                      { id: "ember", label: "Ember" },
+                      { id: "rainbow", label: "Rainbow" },
+                      { id: "custom", label: "Custom" },
+                    ].map(({ id, label }) => (
+                      <button
+                        key={id}
+                        className={`mode-btn ${(config.orbs_palette || "aurora") === id ? "active" : ""}`}
+                        onClick={() =>
+                          updateConfig({ ...config, orbs_palette: id })
+                        }
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {(config.orbs_palette || "aurora") === "custom" && (
+                  <div className="control-group">
+                    <label>
+                      <Palette size={16} /> Base Color
+                    </label>
+                    <div className="color-picker-container">
+                      <input
+                        type="color"
+                        value={rgbToHex(
+                          (config.orbs_color || { r: 0, g: 200, b: 255 }).r,
+                          (config.orbs_color || { r: 0, g: 200, b: 255 }).g,
+                          (config.orbs_color || { r: 0, g: 200, b: 255 }).b,
+                        )}
+                        onChange={(e) => handleColor("orbs_color", e)}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className="control-group row">
+                  <div className="col">
+                    <label>
+                      <Activity size={16} /> Speed
+                    </label>
+                    <div className="color-picker-container">
+                      <input
+                        type="range"
+                        min="1"
+                        max="20"
+                        value={config.orbs_speed ?? 10}
+                        onChange={(e) =>
+                          updateConfig({
+                            ...config,
+                            orbs_speed: parseInt(e.target.value),
+                          })
+                        }
+                      />
+                      <span className="slider-val">
+                        {config.orbs_speed ?? 10}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="col">
+                    <label>
+                      <Blend size={16} /> Glow Softness
+                    </label>
+                    <div className="color-picker-container">
+                      <input
+                        type="range"
+                        min="1"
+                        max="20"
+                        value={config.orbs_blur ?? 10}
+                        onChange={(e) =>
+                          updateConfig({
+                            ...config,
+                            orbs_blur: parseInt(e.target.value),
+                          })
+                        }
+                      />
+                      <span className="slider-val">
+                        {config.orbs_blur ?? 10}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="control-group row">
+                  <div className="col">
+                    <label>
+                      <Orbit size={16} /> Orb Count
+                    </label>
+                    <div className="color-picker-container">
+                      <input
+                        type="range"
+                        min="2"
+                        max="10"
+                        value={config.orbs_count ?? 5}
+                        onChange={(e) =>
+                          updateConfig({
+                            ...config,
+                            orbs_count: parseInt(e.target.value),
+                          })
+                        }
+                      />
+                      <span className="slider-val">
+                        {config.orbs_count ?? 5}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="col">
+                    <label>
+                      <Sparkles size={16} /> Soft Trails
+                    </label>
+                    <div style={{ display: "flex", gap: "8px" }}>
+                      <button
+                        className={`mode-btn ${(config.orbs_trails ?? true) ? "active" : ""}`}
+                        onClick={() =>
+                          updateConfig({ ...config, orbs_trails: true })
+                        }
+                        style={{ flex: 1, justifyContent: "center" }}
+                      >
+                        ON
+                      </button>
+                      <button
+                        className={`mode-btn ${!(config.orbs_trails ?? true) ? "active" : ""}`}
+                        onClick={() =>
+                          updateConfig({ ...config, orbs_trails: false })
+                        }
+                        style={{ flex: 1, justifyContent: "center" }}
+                      >
+                        OFF
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </div>

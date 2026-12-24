@@ -4,7 +4,10 @@ import pytest
 from pydantic import ValidationError
 
 from backend.config import (
+    CHRISTMAS_SCENES,
     DEFAULT_CONFIG,
+    ORBS_EFFECTS,
+    ORBS_PALETTES,
     PUBLIC_KEYS,
     STORED_KEYS,
     defaults,
@@ -50,6 +53,17 @@ def test_defaults_copy_is_deep():
         ("schedules", [{"time": "25:00", "days": [0], "preset_slot": "slot_1"}]),
         ("schedules", [{"time": "08:00", "days": [7], "preset_slot": "slot_1"}]),
         ("presets", {"slot_99": {}}),
+        ("christmas_scene", "halloween"),
+        ("christmas_speed", 0),
+        ("christmas_speed", 21),
+        ("christmas_cycle_seconds", 2),
+        ("christmas_cycle_seconds", 61),
+        ("orbs_effect", "laser"),
+        ("orbs_palette", "beige"),
+        ("orbs_speed", 0),
+        ("orbs_blur", 21),
+        ("orbs_count", 1),
+        ("orbs_count", 11),
     ],
 )
 def test_validation_rejects(key, value):
@@ -127,3 +141,18 @@ def test_validation_does_not_alias_input():
     out = validate_config(data)
     out["color_h"]["r"] = 42
     assert data["color_h"]["r"] == 0
+
+
+@pytest.mark.parametrize("scene", CHRISTMAS_SCENES)
+def test_christmas_scenes_are_accepted(scene):
+    assert validate_config(dict(defaults(), christmas_scene=scene))["christmas_scene"] == scene
+
+
+@pytest.mark.parametrize("effect", ORBS_EFFECTS)
+def test_orbs_effects_are_accepted(effect):
+    assert validate_config(dict(defaults(), orbs_effect=effect))["orbs_effect"] == effect
+
+
+@pytest.mark.parametrize("palette", ORBS_PALETTES)
+def test_orbs_palettes_are_accepted(palette):
+    assert validate_config(dict(defaults(), orbs_palette=palette))["orbs_palette"] == palette

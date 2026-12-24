@@ -210,3 +210,33 @@ sections:
             option: Spotify
         grid_options:
           columns: 3
+      - type: custom:mushroom-template-card
+        entity: select.wavedisp_mode
+        primary: Christmas
+        icon: mdi:pine-tree
+        color: "{{ 'orange' if is_state(entity, 'Christmas') else 'disabled' }}"
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.wavedisp_mode
+          data:
+            option: Christmas
+        grid_options:
+          columns: 3
+      - type: custom:mushroom-template-card
+        entity: select.wavedisp_mode
+        primary: Orbs
+        icon: mdi:blur-radial
+        color: "{{ 'orange' if is_state(entity, 'Orbs') else 'disabled' }}"
+        vertical: true
+        tap_action:
+          action: perform-action
+          perform_action: select.select_option
+          target:
+            entity_id: select.wavedisp_mode
+          data:
+            option: Orbs
+        grid_options:
+          columns: 3

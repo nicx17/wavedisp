@@ -21,7 +21,7 @@ The backend leverages `hzeller/rpi-rgb-led-matrix` to drive the Raspberry Pi har
 ## Features
 
 - **Live Control Dashboard:** React-based UI served by FastAPI or Vite during development for real-time matrix control.
-- **Display Modes:** Clock, warning sign, smiley, alarm, matrix rain, Game of Life, Bad Apple, QR code, drawing canvas, and Spotify album art.
+- **Display Modes:** Clock, warning sign, smiley, alarm, matrix rain, Game of Life, Bad Apple, QR code, drawing canvas, Spotify album art, animated Christmas scenes (tree, snowflakes, snowman, sleigh, fireplace, wreath, gift box, gingerbread, and snow globe), and Gaussian light orbs (drift, orbit, lava lamp, pulse, bounce, spiral, aurora, and fireflies).
 - **10-Slot Preset Memory:** Save, load, and manage up to 10 distinct configuration presets instantly via the UI.
 - **Advanced Clock Layouts:** Configurable 12/24-hour formats, manual vs. stacked positioning, and millisecond rendering options.
 - **Hardware Integration:** Persistent JSON config with debounced writes to reduce SD card churn, plus an MJPEG preview stream mirroring the matrix framebuffer.

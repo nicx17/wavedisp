@@ -36,9 +36,11 @@ from backend.modes import (
     FrameContext,
     alarm,
     bad_apple,
+    christmas,
     clock,
     draw_mode,
     life,
+    orbs,
     qrcode_mode,
     rain,
     smiley,
@@ -70,6 +72,8 @@ MODES = {
     "qrcode": qrcode_mode,
     "draw": draw_mode,
     "spotify": spotify_mode,
+    "christmas": christmas,
+    "orbs": orbs,
 }
 
 
@@ -185,6 +189,8 @@ class Renderer:
                 self.mode_started = now
                 self.last_tick = 0
                 bad_apple.reset()
+                christmas.reset()
+                orbs.reset()
         else:
             self.level = min(1.0, self.level + step)
         return max(1, round(self.state.brightness * self.level))

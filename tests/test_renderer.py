@@ -1,7 +1,9 @@
 import pytest
 
 from backend import matrix_emulator
+from backend.config import CHRISTMAS_SCENES, ORBS_EFFECTS, ORBS_PALETTES
 from backend.matrix_controller import FADE_SECONDS, MODES, Renderer
+from backend.modes import christmas
 from backend.scheduler import due_preset
 
 
@@ -132,3 +134,67 @@ def test_scheduler_matching():
     ]
     assert due_preset(schedules, monday_8) == "slot_3"
     assert due_preset(schedules, datetime(2026, 10, 19, 8, 1)) is None
+
+
+@pytest.mark.parametrize("scene", CHRISTMAS_SCENES)
+def test_christmas_scenes_render_and_animate(store, renderer, scene):
+    store.patch({"mode": "christmas", "christmas_scene": scene, "christmas_cycle_seconds": 3})
+    t = settle(renderer, 3000.0, mode_seconds=FADE_SECONDS * 3)
+    assert renderer.current_mode == "christmas"
+    first = renderer.fb.img.tobytes()
+    assert renderer.fb.img.getbbox() is not None
+    for i in range(1, 24):
+        renderer.step(t + i / 120)
+    assert renderer.fb.img.tobytes() != first
+
+
+def test_christmas_cycle_switches_scenes(store, renderer):
+    store.patch({"mode": "christmas", "christmas_scene": "cycle", "christmas_cycle_seconds": 3})
+    t = settle(renderer, 4000.0, mode_seconds=FADE_SECONDS * 3)
+    christmas.reset()
+    # Mid-way through first scene vs mid-way through second scene should differ
+    renderer.step(t + 0.01)
+    start_time = christmas._cycle_time
+    t_now = t + 0.01
+    while christmas._cycle_time - start_time < 1.5:
+        t_now += 1 / 20
+        renderer.step(t_now)
+    scene_one = renderer.fb.img.tobytes()
+    while christmas._cycle_time - start_time < 4.5:
+        t_now += 1 / 20
+        renderer.step(t_now)
+    scene_two = renderer.fb.img.tobytes()
+    assert scene_one != scene_two
+
+
+@pytest.mark.parametrize("effect", ORBS_EFFECTS)
+def test_orbs_effects_render_and_animate(store, renderer, effect):
+    store.patch({"mode": "orbs", "orbs_effect": effect})
+    t = settle(renderer, 5000.0, mode_seconds=FADE_SECONDS * 3)
+    assert renderer.current_mode == "orbs"
+    first = renderer.fb.img.tobytes()
+    assert renderer.fb.img.getbbox() is not None
+    for i in range(1, 20):
+        renderer.step(t + i / 120)
+    assert renderer.fb.img.tobytes() != first
+
+
+@pytest.mark.parametrize("palette", ORBS_PALETTES)
+def test_orbs_palettes_render(store, renderer, palette):
+    store.patch({"mode": "orbs", "orbs_effect": "drift", "orbs_palette": palette})
+    t = settle(renderer, 6000.0, mode_seconds=FADE_SECONDS * 3)
+    renderer.step(t)
+    assert renderer.fb.img.getbbox() is not None
+
+
+def test_smiley_animates_cleanly(store, renderer):
+    store.patch({"mode": "smiley"})
+    t = settle(renderer, 7000.0, mode_seconds=FADE_SECONDS * 3)
+    seen = set()
+    for i in range(0, 1200, 30):
+        renderer.step(t + i / 120)
+        seen.add(renderer.fb.img.tobytes())
+    assert len(seen) >= 4
+    # Confirm pure black background corners remain completely off
+    assert renderer.fb.img.getpixel((0, 0)) == (0, 0, 0)
+    assert renderer.fb.img.getpixel((63, 63)) == (0, 0, 0)

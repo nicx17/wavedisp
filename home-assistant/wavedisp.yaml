@@ -107,7 +107,8 @@ template:
         # its spaces gives the API mode ("Bad Apple" -> "badapple").
         options: >
           {{ ['Off', 'Clock', 'Stopwatch', 'Warning', 'Smiley', 'Alarm', 'Rain',
-              'Life', 'Bad Apple', 'QR Code', 'Draw', 'Spotify'] }}
+              'Life', 'Bad Apple', 'QR Code', 'Draw', 'Spotify', 'Christmas',
+              'Orbs'] }}
         state: >
           {{ states('sensor.wavedisp_status') | capitalize
              | replace('Badapple', 'Bad Apple') | replace('Qrcode', 'QR Code') }}

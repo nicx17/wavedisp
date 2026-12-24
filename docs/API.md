@@ -61,12 +61,22 @@ The full schema lives in `backend/config.py` as `ConfigModel`. These are the mos
 | `rain_color`, `life_color` | RGB object | `{"r": 0, "g": 255, "b": 180}` |
 | `rain_speed`, `life_speed`, `alarm_speed` | integer | `10` |
 | `badapple_invert` | boolean | `false` |
+| `christmas_scene` | string | `"cycle"`, `"tree"`, `"snowflakes"`, `"snowman"`, `"sleigh"`, `"fireplace"`, `"wreath"`, `"gift"`, `"gingerbread"`, `"snowglobe"` |
+| `christmas_speed` | integer | `10` |
+| `christmas_snow` | boolean | `true` |
+| `christmas_cycle_seconds` | integer | `12` |
+| `orbs_effect` | string | `"cycle"`, `"drift"`, `"orbit"`, `"lava"`, `"pulse"`, `"bounce"`, `"spiral"`, `"aurora"`, `"fireflies"` |
+| `orbs_palette` | string | `"aurora"`, `"sunset"`, `"ocean"`, `"pastel"`, `"neon"`, `"ember"`, `"rainbow"`, `"custom"` |
+| `orbs_color` | RGB object | `{"r": 0, "g": 200, "b": 255}` (used when `orbs_palette` is `"custom"`) |
+| `orbs_speed`, `orbs_blur` | integer | `10` (`1`–`20`) |
+| `orbs_count` | integer | `5` (`2`–`10`) |
+| `orbs_trails` | boolean | `true` |
 | `draw_data` | object | `{"12,20": "#ff0000"}` |
 
 Supported `mode` values:
 
 ```text
-off, clock, stopwatch, warning, smiley, alarm, rain, life, badapple, qrcode, draw, spotify
+off, clock, stopwatch, warning, smiley, alarm, rain, life, badapple, qrcode, draw, spotify, christmas, orbs
 ```
 
 ## Examples
